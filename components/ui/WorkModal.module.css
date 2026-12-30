@@ -64,6 +64,7 @@
 }
 
 .intro div {
+  align-self: center;
   border-left: 1px solid var(--primary400);
   display: flex;
   flex-direction: column;
@@ -94,6 +95,7 @@
 
 .main_content figure img {
   border-radius: 20px;
+  display: block;
   width: 100%;
   height: auto;
   margin-bottom: 24px;
@@ -158,6 +160,7 @@
   }
 
   .intro div {
+    align-self: stretch;
     border-left: none;
     border-top: 1px solid var(--primary400);
     gap: 24px;
@@ -180,10 +183,17 @@
 
   .main_content figure h4 {
     font-size: var(--xs);
+    line-height: 24px;
     margin-bottom: 8px;
   }
 
   .close_icon {
     right: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .work_modal {
+    width: calc(100% - 24px);
   }
 }

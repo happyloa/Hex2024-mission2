@@ -29,6 +29,11 @@
     padding-block: 8px;
   }
 
+  .elements_wrapper > a img {
+    width: 74px;
+    height: auto;
+  }
+
   .elements_wrapper {
     grid-template-columns: minmax(0, 1fr) auto;
   }

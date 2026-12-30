@@ -5,7 +5,7 @@
   background-position: center center;
   display: flex;
   justify-content: center;
-  gap: 55px;
+  gap: 56px;
   position: relative;
   padding: 80px 24px 0;
 }
@@ -20,6 +20,8 @@
 }
 
 .work_img {
+  flex: 0 1 714px;
+  min-width: 0;
   position: relative;
   z-index: 1;
 }
@@ -41,6 +43,7 @@
   }
 
   .work_img {
+    flex: none;
     position: static;
     width: 100%;
     max-width: 295px;

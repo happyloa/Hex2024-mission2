@@ -4,7 +4,7 @@
 
 此專案為六角學院 2024 軟體工程師體驗營的切版任務作業二之成品
 
-網站以課程展示為主，部分社群連結與作品分頁刻意保留為 `#`；聯絡表單展示介面，未串接寄信功能。
+網站以課程展示為主，部分社群連結與作品分頁刻意保留為 `#`；聯絡表單只展示介面與欄位檢查，按下送出不會寄信，也不會傳出填寫內容。
 
 - [線上部署連結](https://hex2024.worksbyaaron.com/)
 - [設計稿](https://www.figma.com/file/rX9YdVutqj9jF0kw72SAKi/2024ver.-%E9%AB%94%E9%A9%97%E7%87%9F%E8%A8%AD%E8%A8%88%E7%A8%BF?type=design&node-id=2221-22843&mode=design&t=eHIm1tvOJekYWyMt-0)
@@ -20,11 +20,9 @@
 
 | 套件 | 版本 |
 | --- | --- |
-| next | 16.4.6 |
+| next | 16.5.3 |
 | react / react-dom | 19.3.1 |
 | embla-carousel-react / embla-carousel-autoplay | 8.6.0 |
-
-PostCSS 透過 `overrides` 更新至 `^8.5.30`，修復 Next.js 間接依賴的漏洞。之後升級 Next.js 時，可重新檢查是否仍需保留這個設定。
 
 全站使用思源黑體（Noto Sans TC），服務流程使用 Tourney，皆由 `next/font` 在建置時下載並由網站自行提供，不需要額外的字型切割腳本。
 
@@ -84,6 +82,8 @@ app
 ├── scrollBar.css              頁面卷軸樣式
 ├── variables.css              樣式變數
 ├── layout.js                  網站整體架構，導覽列與頁尾也在這被引入並使用
+├── not-found.js               找不到頁面時顯示的 404 頁
+├── not-found.module.css       404 頁樣式
 └── page.js                    首頁（/）
 ```
 
@@ -132,6 +132,7 @@ lib
 ├── blogCategories.js          文章分類與分類連結
 ├── works.js                   作品資料
 ├── serviceTypes.js            服務項目資料
+├── siteMetadata.js            網站標題與各頁共用的 Open Graph 欄位
 └── useDialog.js               原生 dialog 的開關與關閉事件處理
 ```
 
@@ -143,8 +144,8 @@ lib
 
 ## SEO 設定
 
-- 採用 Next.js Metadata API，站點預設以「2024 體驗營切版任務二 by Aaron」為標題模板並套用至各頁面。
-- 全站加入 description、Open Graph、Twitter Card 等基本欄位，並為部落格列表與單篇文章設定對應標題與敘述。
+- 採用 Next.js Metadata API，首頁標題為「2024 體驗營切版任務二 by Aaron」，其他頁面以標題模板加上各自的頁面名稱。
+- 每一頁都有自己的 description、Open Graph 與 Twitter Card 標題、敘述和網址。分享圖預設使用首頁主視覺，單篇文章使用該篇封面。
 
 ## 2024/05/16 助教修改建議
 

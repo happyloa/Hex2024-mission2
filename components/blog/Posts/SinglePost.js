@@ -22,7 +22,7 @@ export default function SinglePost({ post }) {
       <section className={styles.meta_wrapper}>
         <div className={styles.breadcrumb}>
           <span>{post.postMeta.categories.join(", ")}</span>
-          <time dateTime={post.postMeta.date.replaceAll("/", "-")}>{post.postMeta.date + "發佈"}</time>
+          <time dateTime={post.postMeta.date.replaceAll("/", "-")}>{post.postMeta.date + " 發佈"}</time>
         </div>
         <hgroup>
           <h1>{post.postMeta.title}</h1>

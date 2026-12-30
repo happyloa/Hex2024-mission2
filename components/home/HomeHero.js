@@ -39,8 +39,11 @@ export default function HomeHero() {
               前端工程師
               <img src="/image/deco/mark.webp" alt="" width={148} height={8} />
             </strong>
-            <br />
-            技術雙修並行，熱衷於優化使用者的網頁體驗
+          </p>
+          <p>
+            技術雙修並行，
+            <br className={styles.mobile_br} />
+            熱衷於優化使用者的網頁體驗
           </p>
           <p className={styles.skills}>
             WEB DEVELOPMENT / BRANDING / UI / UX / APP DESIGN

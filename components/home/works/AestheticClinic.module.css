@@ -21,6 +21,8 @@
 }
 
 .work_img {
+  flex: 0 1 721px;
+  min-width: 0;
   position: relative;
   z-index: 1;
 }
@@ -43,6 +45,7 @@
   }
 
   .work_img {
+    flex: none;
     position: static;
     width: 100%;
     max-width: 295px;

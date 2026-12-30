@@ -8,7 +8,8 @@
 
 @media (max-width: 576px) {
   .container {
+    background-color: var(--primary100);
     gap: 40px;
-    padding: 109px 34.5px 80px;
+    padding: 40px 34.5px 80px;
   }
 }

@@ -10,7 +10,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  max-width: 50%;
+  max-width: calc(50% - 12px);
   height: inherit;
   position: relative;
   padding: 0 110px 0 24px;

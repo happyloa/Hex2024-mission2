@@ -27,8 +27,9 @@
   align-items: center;
   width: 100%;
   max-width: 655px;
+  min-height: 147px;
   gap: 32px;
-  padding: 24px 32px;
+  padding: 23px 31px;
 }
 
 .process_number {
@@ -70,8 +71,14 @@
 
   .process_card {
     width: 100%;
+    min-height: 0;
     flex-direction: column;
     gap: 8px;
+    padding: 23px 23px 47px;
+  }
+
+  .process_content {
+    width: 100%;
   }
 
   .process_number {

@@ -6,6 +6,6 @@
   .mobile_posts {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: var(--post-gap, 48px);
   }
 }

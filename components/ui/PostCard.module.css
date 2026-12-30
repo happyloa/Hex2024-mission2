@@ -16,6 +16,10 @@
   transform: scale(1.1);
 }
 
+.content_wrapper {
+  padding-inline: 8px;
+}
+
 .content_wrapper h3 {
   color: var(--primary700);
   font-size: var(--xs);
@@ -47,13 +51,20 @@
   font-weight: var(--normal);
 }
 
-@media (max-width: 992px) {
-  .img_wrapper img {
-    width: 100%;
-  }
-
+@media (max-width: 1200px) {
   .time_and_category ul {
     gap: 8px;
+  }
+}
+
+@media (max-width: 576px) {
+  .img_wrapper {
+    aspect-ratio: var(--post-thumb-ratio, 351 / 234);
+  }
+
+  .img_wrapper img {
+    height: 100%;
+    object-fit: cover;
   }
 }
 

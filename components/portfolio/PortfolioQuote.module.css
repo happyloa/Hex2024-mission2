@@ -62,6 +62,7 @@
 }
 
 .content_wrapper {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -75,8 +76,11 @@
 }
 
 .content_wrapper hr {
-  border: 2px solid var(--primary400);
+  background-color: var(--primary400);
+  border: 0;
   width: 24px;
+  height: 2px;
+  margin: -5px 0 -1px;
 }
 
 .content_wrapper p {

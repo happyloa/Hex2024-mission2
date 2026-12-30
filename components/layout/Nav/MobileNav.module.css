@@ -63,7 +63,13 @@
 
   .logo_link {
     position: absolute;
-    top: 8px;
+    top: 11.5px;
     left: 12px;
+  }
+
+  .logo_link img {
+    display: block;
+    width: 74px;
+    height: auto;
   }
 }

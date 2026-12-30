@@ -8,8 +8,8 @@
 }
 
 .pricing_card img {
+  flex: none;
   width: 56px;
-  min-width: 0;
   height: auto;
   margin-right: 8px;
 }
@@ -79,10 +79,6 @@
 @media (max-width: 374px) {
   .pricing_card {
     padding: 24px 12px;
-  }
-
-  .pricing_card img {
-    flex-shrink: 0;
   }
 
   .pricing_card hr {

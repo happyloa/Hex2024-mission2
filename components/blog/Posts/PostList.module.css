@@ -116,8 +116,24 @@
   }
 }
 
-/* 限制文字行數為 3 行 */
 @media (max-width: 576px) {
+  .post_list_card .img_wrapper {
+    aspect-ratio: 306 / 220;
+  }
+
+  .post_list_card .img_wrapper img {
+    height: 100%;
+  }
+
+  .content_wrapper {
+    padding-inline: 8px;
+  }
+
+  .content_wrapper .time_and_category {
+    gap: 4px;
+  }
+
+  /* 限制文字行數為 3 行 */
   .content_wrapper p {
     -webkit-line-clamp: 3;
     line-clamp: 3;

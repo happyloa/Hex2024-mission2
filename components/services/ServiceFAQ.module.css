@@ -44,11 +44,17 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .faq_card {
+    padding: 23px;
+  }
+
   .faq_card h3 {
     font-size: var(--xs);
+    line-height: 24px;
   }
 
   .faq_card p {
     font-size: var(--xxs);
+    line-height: 24px;
   }
 }

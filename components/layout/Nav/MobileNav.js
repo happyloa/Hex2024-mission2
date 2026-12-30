@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import NavLists from "./NavLists";
 import { useDialog } from "@/lib/useDialog";
@@ -14,6 +14,16 @@ export default function MobileNav() {
   function toggleModal() {
     setIsOpen(!isOpen);
   }
+
+  // 視窗放大到桌機版時關閉選單，避免彈窗殘留在畫面上
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 769px)");
+    const handleChange = (e) => {
+      if (e.matches) setIsOpen(false);
+    };
+    desktopQuery.addEventListener("change", handleChange);
+    return () => desktopQuery.removeEventListener("change", handleChange);
+  }, []);
 
   const { dialogRef, handleBackdropClick } = useDialog(isOpen, toggleModal);
 
@@ -39,7 +49,7 @@ export default function MobileNav() {
         <button type="button" className={styles.close_btn} aria-label="關閉選單" onClick={toggleModal}>
           <img src="/image/icon/close.svg" alt="" width={24} height={24} />
         </button>
-        <nav>
+        <nav aria-label="主選單">
           <ul className={styles.lists_wrapper}>
             <NavLists onLinkClick={toggleModal} />
           </ul>

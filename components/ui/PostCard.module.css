@@ -56,3 +56,11 @@
     gap: 8px;
   }
 }
+
+@media (max-width: 374px) {
+  .time_and_category,
+  .time_and_category ul {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

@@ -30,3 +30,9 @@ a {
   background-color: #000;
   color: #fff;
 }
+
+/* 彈窗開啟時鎖住背景捲動，並保留卷軸寬度避免版面位移 */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}

@@ -25,7 +25,7 @@ export default function PostCard({ post }) {
                 <li key={catIdx}>{category}</li>
               ))}
             </ul>
-            <time>{post.postMeta.date}</time>
+            <time dateTime={post.postMeta.date.replaceAll("/", "-")}>{post.postMeta.date}</time>
           </div>
         </div>
       </article>

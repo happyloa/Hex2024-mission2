@@ -1,8 +1,8 @@
 import styles from "./ServiceCards.module.css";
 
 export default function ServiceCards({
-  Icon = `/image/services/service-item-visual.svg`,
-  Title = "服務項目",
+  Icon,
+  Title,
   headingLevel = 3,
   eager = false,
 }) {

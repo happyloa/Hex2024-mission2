@@ -6,20 +6,21 @@ import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import styles from "./carousel.module.css";
 
+// 滑鼠移入時暫停；使用者偏好減少動態效果時不自動播放
+const AUTOPLAY_OPTIONS = {
+  stopOnInteraction: false,
+  stopOnMouseEnter: true,
+  breakpoints: { "(prefers-reduced-motion: reduce)": { active: false } },
+};
+
 const Carousel = ({ slides, options }) => {
   // Embla Carousel 主體：啟用自動播放並監聽圓點導覽
-  const [emblaRef, emblaApi] = useEmblaCarousel(options, [Autoplay()]);
+  const [emblaRef, emblaApi] = useEmblaCarousel(options, [
+    Autoplay(AUTOPLAY_OPTIONS),
+  ]);
 
   const onNavButtonClick = useCallback((emblaApi) => {
-    const autoplay = emblaApi?.plugins()?.autoplay;
-    if (!autoplay) return;
-
-    const resetOrStop =
-      autoplay.options.stopOnInteraction === false
-        ? autoplay.reset
-        : autoplay.stop;
-
-    resetOrStop();
+    emblaApi.plugins().autoplay?.reset();
   }, []);
 
   const { selectedIndex, scrollSnaps, onDotButtonClick } = useDotButton(

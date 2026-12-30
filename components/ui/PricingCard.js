@@ -1,10 +1,6 @@
 import styles from "./PricingCard.module.css";
 
-export default function PricingCard({
-  icon = `/image/services/price-item-visual.svg`,
-  service = "服務內容",
-  price = "2,000",
-}) {
+export default function PricingCard({ icon, service, price }) {
   // 定價卡片：顯示服務名稱、價格與示意圖示
   return (
     <li className={styles.pricing_card}>

@@ -2,11 +2,7 @@
 const nextConfig = {
   poweredByHeader: false,
   images: {
-    localPatterns: [
-      { pathname: "/image/**", search: "" },
-      { pathname: "/_next/static/media/**", search: "" },
-    ],
-    qualities: [75],
+    localPatterns: [{ pathname: "/image/**", search: "" }],
   },
 };
 

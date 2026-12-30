@@ -7,12 +7,7 @@ import styles from "./WorkCard.module.css";
 
 import WorkModal from "./WorkModal";
 
-export default function WorkCard({
-  imgSrc = `/image/work/work-image1.webp`,
-  title = "請輸入作品標題",
-  description = "請輸入作品描述",
-  tags = ["作品標籤"],
-}) {
+export default function WorkCard({ imgSrc, title, description, tags }) {
   // 作品卡片：點擊後開啟詳情 Modal
   const [isOpen, setIsOpen] = useState(false);
 

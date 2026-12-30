@@ -11,7 +11,7 @@
   margin-bottom: 24px;
 }
 
-.meta_wrapper h2 {
+.meta_wrapper p {
   text-align: center;
   font-size: var(--s);
   font-weight: var(--normal);
@@ -90,7 +90,7 @@
     margin-bottom: 16px;
   }
 
-  .meta_wrapper h2 {
+  .meta_wrapper p {
     font-size: var(--xxs);
     line-height: 19.2px;
   }

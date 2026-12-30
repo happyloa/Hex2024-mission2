@@ -1,7 +1,7 @@
 import styles from "./HeadingWithLine.module.css";
 
 export default function HeadingWithLine({
-  headingContent = "輸入標題",
+  headingContent,
   light = false,
   isH1 = false,
 }) {

@@ -1,6 +1,7 @@
 import BlogHeading from "@/components/blog/BlogHeading";
 import BlogMobileNav from "@/components/blog/BlogMobileNav";
 import BlogPosts from "@/components/blog/BlogPost";
+import { BLOG_CATEGORIES } from "@/lib/blogCategories";
 
 export const metadata = {
   title: "部落格",
@@ -8,8 +9,11 @@ export const metadata = {
 };
 
 export default async function Blog({ searchParams }) {
-  const params = await searchParams;
-  const activeCategory = params.category || "全部文章";
+  const { category } = await searchParams;
+  // 網址帶入不存在的分類時，改顯示全部文章
+  const activeCategory = BLOG_CATEGORIES.includes(category)
+    ? category
+    : "全部文章";
 
   return (
     <>

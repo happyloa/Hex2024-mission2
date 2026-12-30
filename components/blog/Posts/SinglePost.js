@@ -16,22 +16,17 @@ const articleImages = {
 };
 
 export default function SinglePost({ post }) {
-  // 如果找不到文章就顯示錯誤訊息
-  if (!post) {
-    return <p>沒有該篇文章</p>;
-  }
-
   // 單篇文章內容
   return (
     <>
       <section className={styles.meta_wrapper}>
         <div className={styles.breadcrumb}>
           <span>{post.postMeta.categories.join(", ")}</span>
-          <time>{post.postMeta.date + "發佈"}</time>
+          <time dateTime={post.postMeta.date.replaceAll("/", "-")}>{post.postMeta.date + "發佈"}</time>
         </div>
         <hgroup>
           <h1>{post.postMeta.title}</h1>
-          <h2 className={styles.subtitle}>- 探索虛擬實境技術的現狀與前景 -</h2>
+          <p>- 探索虛擬實境技術的現狀與前景 -</p>
         </hgroup>
       </section>
       <section className={styles.content_wrapper}>

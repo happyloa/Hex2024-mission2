@@ -32,7 +32,7 @@ export default function PostList({ activeCategory }) {
               </div>
               <div className={styles.content_wrapper}>
                 <div className={styles.time_and_category}>
-                  <time>{post.postMeta.date}</time>
+                  <time dateTime={post.postMeta.date.replaceAll("/", "-")}>{post.postMeta.date}</time>
                   <ul>
                     {post.postMeta.categories.map((category, catIdx) => (
                       <li key={catIdx}>{category}</li>

@@ -75,3 +75,18 @@
     margin-bottom: 0;
   }
 }
+
+@media (max-width: 374px) {
+  .pricing_card {
+    padding: 24px 12px;
+  }
+
+  .pricing_card img {
+    flex-shrink: 0;
+  }
+
+  .pricing_card hr {
+    width: 16px;
+    margin: 0 8px;
+  }
+}

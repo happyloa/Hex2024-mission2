@@ -1,0 +1,50 @@
+.form {
+  color: var(--primary600);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form input {
+  border: 1px solid var(--primary600);
+  border-radius: 5px;
+  font-size: var(--xxs);
+  font-weight: var(--normal);
+  padding: 16px 24px;
+  width: 100%;
+}
+
+.form textarea {
+  border: 1px solid var(--primary600);
+  border-radius: 5px;
+  font-size: var(--xxs);
+  font-weight: var(--normal);
+  resize: vertical;
+  padding: 16px 24px;
+  width: 100%;
+}
+
+.form button {
+  background-color: var(--black);
+  border-radius: 5px;
+  color: var(--white);
+  cursor: pointer;
+  font-size: var(--xs);
+  font-weight: var(--bolder);
+  line-height: 30px;
+  padding: 16px 24px;
+  transition: all 0.3s ease-in-out;
+}
+
+.form button:hover {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+@media (max-width: 992px) {
+  .form button {
+    font-size: var(--xs);
+    padding: 16px;
+    width: 100%;
+  }
+}

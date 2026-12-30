@@ -5,7 +5,7 @@ import BlogMobileNav from "@/components/blog/BlogMobileNav";
 import BlogSideBar from "@/components/blog/BlogSideBar";
 import RelatedPosts from "@/components/blog/Posts/RelatedPosts";
 import posts from "@/lib/posts.json";
-import { notFound } from "next/navigation";
+import { SITE_OPEN_GRAPH } from "@/lib/siteMetadata";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ singlePost: post.postSlug.slice(1) }));
@@ -16,23 +16,22 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }) {
   const { singlePost } = await params;
   const post = posts.find((p) => p.postSlug === `/${singlePost}`);
-  if (!post) {
-    return {
-      title: "文章不存在",
-      description: "沒有該篇文章內容",
-    };
-  }
+  const { title, summary, postThumb } = post.postMeta;
+
   return {
-    title: post.postMeta.title,
-    description: post.postMeta.summary,
+    title,
+    description: summary,
+    openGraph: {
+      ...SITE_OPEN_GRAPH,
+      type: "article",
+      images: [{ url: postThumb, width: 416, height: 234, alt: title }],
+    },
   };
 }
 
 export default async function SinglePostPage({ params }) {
   const { singlePost } = await params;
   const post = posts.find((p) => p.postSlug === `/${singlePost}`);
-
-  if (!post) notFound();
 
   return (
     <>

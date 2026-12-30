@@ -104,3 +104,9 @@
     width: 100%;
   }
 }
+
+@media (max-width: 374px) {
+  .links a:nth-child(n) {
+    padding-inline: 12px;
+  }
+}
